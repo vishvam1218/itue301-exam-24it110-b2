@@ -14,6 +14,11 @@ export default function NavBar() {
     <nav className="navbar">
       <div className="navbar-brand">
         <Link to="/" className="brand-link">
+          <span className="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </span>
           MediSlot
         </Link>
       </div>

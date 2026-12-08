@@ -63,7 +63,11 @@ export default function LoginPage() {
   return (
     <div className="page-container">
       <div className="form-card">
-        <h1>{isRegister ? 'Patient Registration' : 'MediSlot Login'}</h1>
+        <div className="clinic-pill">
+          <span className="live-dot" />
+          Multi-Speciality Clinic · Instant Slot Booking
+        </div>
+        <h1>{isRegister ? 'Patient Registration' : 'MediSlot Portal'}</h1>
         <p className="subtitle">
           {isRegister
             ? 'Create a patient account to book appointments'
