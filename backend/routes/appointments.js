@@ -93,6 +93,28 @@ router.get('/my', authGuard, authorize('patient'), async (req, res, next) => {
   }
 });
 
+// GET /api/v1/appointments/doctor (Doctor - get logged-in doctor's profile & appointments)
+router.get('/doctor', authGuard, authorize('doctor'), async (req, res, next) => {
+  try {
+    const doctor = await Doctor.findOne({ userId: req.user.id }).lean();
+    if (!doctor) {
+      return res.status(404).json({
+        success: false,
+        message: 'Doctor profile not found for this account.',
+      });
+    }
+
+    const appointments = await Appointment.find({ doctorId: doctor._id })
+      .sort({ date: 1, timeSlot: 1 })
+      .populate('patientId', 'name email phone')
+      .lean();
+
+    res.status(200).json({ success: true, doctor, appointments });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // PATCH /api/v1/appointments/:id/cancel (Owner only)
 router.patch('/:id/cancel', authGuard, async (req, res, next) => {
   try {

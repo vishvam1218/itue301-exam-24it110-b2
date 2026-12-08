@@ -147,6 +147,64 @@ export default function LoginPage() {
               : 'New patient? Register here'}
           </button>
         </div>
+
+        {!isRegister && (
+          <div className="demo-box">
+            <span className="demo-title">Quick Demo Login</span>
+            <div className="demo-chips">
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => {
+                  setEmail('patient1@test.com');
+                  setPassword('Password123');
+                }}
+              >
+                Patient
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => {
+                  setEmail('aarti@medislot.com');
+                  setPassword('Doctor@123');
+                }}
+              >
+                Dr. Aarti
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => {
+                  setEmail('rohan@medislot.com');
+                  setPassword('Doctor@123');
+                }}
+              >
+                Dr. Rohan
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => {
+                  setEmail('neha@medislot.com');
+                  setPassword('Doctor@123');
+                }}
+              >
+                Dr. Neha
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => {
+                  setEmail('vikram@medislot.com');
+                  setPassword('Doctor@123');
+                }}
+              >
+                Dr. Vikram
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
