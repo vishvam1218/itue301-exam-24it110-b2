@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import AppointmentCard from '../components/AppointmentCard';
 import { useAuth } from '../context/AuthContext';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api/v1';
 
 export default function MyAppointmentsPage() {
-  const { token, logout } = useAuth();
+  const { token, role, logout } = useAuth();
   const navigate = useNavigate();
+
+  if (role === 'doctor') {
+    return <Navigate to="/doctor" replace />;
+  }
 
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(true);
