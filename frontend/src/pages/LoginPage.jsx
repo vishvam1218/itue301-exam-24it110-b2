@@ -49,6 +49,8 @@ export default function LoginPage() {
         login(data.user, data.token);
         if (data.user.role === 'doctor') {
           navigate('/doctor');
+        } else if (data.user.role === 'admin') {
+          navigate('/admin');
         } else {
           navigate('/my-appointments');
         }
@@ -205,6 +207,16 @@ export default function LoginPage() {
                 }}
               >
                 Dr. Vikram
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => {
+                  setEmail('admin@medislot.com');
+                  setPassword('Admin@123');
+                }}
+              >
+                Admin
               </button>
             </div>
           </div>

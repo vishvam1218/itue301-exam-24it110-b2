@@ -7,6 +7,7 @@ const requestLogger = require('./middleware/requestLogger');
 const authRoutes = require('./routes/auth');
 const doctorRoutes = require('./routes/doctors');
 const appointmentRoutes = require('./routes/appointments');
+const adminRoutes = require('./routes/admin');
 
 // Register event listeners once at server start
 require('./listeners/reminderListener');
@@ -21,6 +22,7 @@ app.use(requestLogger);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/doctors', doctorRoutes);
 app.use('/api/v1/appointments', appointmentRoutes);
+app.use('/api/v1/admin', adminRoutes);
 
 // 404 handler for unknown routes
 app.use((req, res) => {

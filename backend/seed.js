@@ -59,6 +59,19 @@ async function seed() {
     });
   }
 
+  // Ensure a default admin exists
+  let admin = await User.findOne({ email: 'admin@medislot.com' });
+  if (!admin) {
+    const adminHash = await bcrypt.hash('Admin@123', 10);
+    admin = await User.create({
+      name: 'Clinic Admin',
+      email: 'admin@medislot.com',
+      password: adminHash,
+      phone: '9876500000',
+      role: 'admin',
+    });
+  }
+
   await Doctor.deleteMany({});
   await User.deleteMany({ role: 'doctor' });
 

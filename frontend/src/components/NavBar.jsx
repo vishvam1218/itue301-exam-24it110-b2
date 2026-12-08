@@ -44,6 +44,11 @@ export default function NavBar() {
                 Doctor Panel
               </Link>
             )}
+            {role === 'admin' && (
+              <Link to="/admin" className="nav-link">
+                Admin Panel
+              </Link>
+            )}
             <span className="nav-user">
               {user?.name} ({role})
             </span>
